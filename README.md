@@ -6,7 +6,7 @@ GitHub Pages で公開するための静的サイト。
 
 ## 公開 URL
 
-ベース URL: `https://mon50.github.io/futariseikatsu-legal/`
+ベース URL: `https://futari.yoicove.com/`
 
 | ドキュメント | ja | en |
 |---|---|---|
@@ -16,7 +16,7 @@ GitHub Pages で公開するための静的サイト。
 | サポート（App Store Connect のサポート URL） | `/legal/support/ja/` | `/legal/support/en/` |
 
 App Store Connect / アプリ内の設定画面からは、上記のフル URL
-（例: `https://mon50.github.io/futariseikatsu-legal/legal/privacy/ja/`）を参照する。
+（例: `https://futari.yoicove.com/legal/privacy/ja/`）を参照する。
 
 ## 構成
 
@@ -47,5 +47,5 @@ legal/<doc>/<lang>/index.html  各文書（doc: privacy | terms | tokushoho | su
 2. ページ上部の「最終更新日」と、末尾の「改訂履歴」に変更内容を追記する。
 3. コミットして push する（GitHub Pages が自動で反映する）。
 
-> 連絡先メールアドレスは `support@nichijo-update.com`（2026-07-28 確定・置換済み。全プロダクト共通）。
+> 連絡先メールアドレスは `support@yoicove.com`（2026-07-28 確定・置換済み。全プロダクト共通）。
 > 現時点では全ページでプレースホルダのままにしてある。
