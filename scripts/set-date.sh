@@ -2,8 +2,9 @@
 # 公開日に合わせて、日付を1回で書き換える。
 #   使い方: scripts/set-date.sh YYYY-MM-DD
 # 使うのはこの変更を公開する前だけ。公開したらこのファイルを消す。
-# 変えるのは次の2か所だけ。適用開始日と、過去の改訂履歴は変えない。
+# 変えるのは次の3か所だけ。プライバシーポリシーの適用開始日と、過去の改訂履歴は変えない。
 #   - 8ページの「最終更新日」/ "Last updated"
+#   - 利用規約2ページの「適用開始日」/ "Effective"
 #   - 6ページ（サポート以外）の改訂履歴のうち、問い合わせ先を futari@yoicove.com に変えた行
 # 1ページでも該当箇所が1つに決まらなければ、何も書き換えずに止まる。
 set -euo pipefail
@@ -22,6 +23,7 @@ eval { timegm(0, 0, 0, $d, $m - 1, $y); 1 } or die "実在しない日付です:
 
 my $date = qr/[0-9]{4}-[0-9]{2}-[0-9]{2}/;
 my %updated = (ja => '最終更新日: ', en => 'Last updated: ');
+my %effective = (ja => ' ・ 適用開始日: ', en => ' ・ Effective: ');
 my %history = (
     ja => ': 問い合わせ先を futari@yoicove.com に変更</li>',
     en => ': Changed the contact address to futari@yoicove.com.</li>',
@@ -37,6 +39,10 @@ for my $doc (qw(privacy terms tokushoho support)) {
 
         my $n = $html =~ s/(<div class="sub">\Q$updated{$lang}\E)$date/$1$new/g;
         die "$file: 最終更新日が1か所に決まりません\n" unless $n == 1;
+        if ($doc eq 'terms') {
+            $n = $html =~ s/(<div class="sub">\Q$updated{$lang}$new$effective{$lang}\E)$date/$1$new/g;
+            die "$file: 適用開始日が1か所に決まりません\n" unless $n == 1;
+        }
         if ($doc ne 'support') {
             $n = $html =~ s/(<li>)$date(\Q$history{$lang}\E)/$1$new$2/g;
             die "$file: 改訂履歴の行が1つに決まりません\n" unless $n == 1;
