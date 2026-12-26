@@ -47,5 +47,6 @@ legal/<doc>/<lang>/index.html  各文書（doc: privacy | terms | tokushoho | su
 2. ページ上部の「最終更新日」と、末尾の「改訂履歴」に変更内容を追記する。
 3. コミットして push する（GitHub Pages が自動で反映する）。
 
-> 連絡先メールアドレスは `futari@yoicove.com`（2026-07-28 確定・置換済み。全プロダクト共通）。
-> 現時点では全ページでプレースホルダのままにしてある。
+> 連絡先メールアドレスは `support@nichijo-update.com`（2026-07-28 確定・置換済み。全プロダクト共通）。
+> 2026-12-25 に `futari@yoicove.com` へ変更。アドレスはプロジェクトごとに分ける。
+> 今は、規約・プライバシー・特商法・サポートの8ページすべてに `futari@yoicove.com` を載せている。
